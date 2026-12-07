@@ -1,0 +1,377 @@
+<launch>
+  <arg name="config_file" default="$(find gslivm)/config/r3live_compressed.yaml" />
+  <arg name="bag_path" default="/home/ljk/hku_campus_seq_00.bag" />
+  <arg name="output_path" default="/mnt/f/ljk_standalone_results/rmgs_paper" />
+  <arg name="play_duration" default="20" />
+  <arg name="play_start" default="0" />
+  <arg name="play_delay" default="30" />
+  <arg name="play_rate" default="1.0" />
+  <arg name="point_filter_num" default="1" />
+  <arg name="motion_compensation" default="IMU" />
+  <arg name="state_initialization" default="INIT_IMU" />
+  <arg name="external_pose_enabled" default="false" />
+  <arg name="external_pose_consistent_deskew" default="false" />
+  <arg name="registered_frontend_enabled" default="false" />
+  <arg name="registered_image_topic" default="/left_camera/image" />
+  <arg name="registered_cloud_topic" default="/cloud_registered_vio" />
+  <arg name="registered_odometry_topic" default="/aft_mapped_to_init_vio" />
+  <arg name="registered_world_frame" default="camera_init" />
+  <arg name="registered_image_time_offset_seconds" default="0.0" />
+  <arg name="registered_max_sync_gap_seconds" default="0.03" />
+  <arg name="registered_sync_queue_size" default="200" />
+  <arg name="registered_min_cloud_points" default="100" />
+  <arg name="play_bag" default="true" />
+  <arg name="image_time_offset_seconds" default="0.0" />
+  <arg name="external_pose_file" default="" />
+  <arg name="external_pose_covariance_file" default="" />
+  <arg name="external_pose_time_offset_seconds" default="0.0" />
+  <arg name="external_pose_max_boundary_gap_seconds" default="0.5" />
+  <arg name="external_pose_max_interpolation_gap_seconds" default="0.2" />
+  <arg name="external_pose_fallback_translation_stddev" default="0.02" />
+  <arg name="external_pose_fallback_rotation_stddev_deg" default="0.2" />
+  <arg name="empty_iterations" default="100" />
+  <arg name="sh_degree" default="3" />
+  <arg name="position_lr" default="0.0005" />
+  <arg name="feature_lr" default="0.001" />
+  <arg name="opacity_lr" default="0.025" />
+  <arg name="scaling_lr" default="0.0025" />
+  <arg name="rotation_lr" default="0.0025" />
+  <arg name="voxel_size" default="0.4" />
+  <arg name="duplicate_distance" default="0.03" />
+  <arg name="persistent_duplicate_index" default="true" />
+  <arg name="canonical_surface_enabled" default="false" />
+  <arg name="canonical_surface_cell_size_m" default="0.08" />
+  <arg name="canonical_surface_max_distance_m" default="0.06" />
+  <arg name="canonical_surface_max_normal_distance_m" default="0.025" />
+  <arg name="canonical_surface_min_normal_cosine" default="0.95" />
+  <arg name="canonical_surface_min_segment_gap" default="3" />
+  <arg name="canonical_surface_appearance_fusion_weight" default="0.10" />
+  <arg name="voxel_min_points" default="6" />
+  <arg name="multiscale_pca_enabled" default="false" />
+  <arg name="fine_voxel_size" default="0.08" />
+  <arg name="fine_voxel_min_points" default="6" />
+  <arg name="max_directional_covariance_trace" default="0.2" />
+  <arg name="pca_beta_min" default="0.7" />
+  <arg name="pca_beta_max" default="1.4" />
+  <arg name="pca_beta_ratio_only" default="true" />
+  <arg name="curr_cam_per_iter" default="3" />
+  <arg name="history_cam_per_iter" default="1" />
+  <arg name="recent_segment_count" default="10" />
+  <arg name="historical_refinement_enabled" default="false" />
+  <arg name="historical_refinement_every_segments" default="10" />
+  <arg name="historical_refinement_iterations" default="20" />
+  <arg name="historical_refinement_learning_rate_scale" default="0.1" />
+  <arg name="support_opacity_threshold" default="0.05" />
+  <arg name="depth_loss_weight" default="0.01" />
+  <arg name="depth_min_alpha" default="0.90" />
+  <arg name="depth_occlusion_radius_px" default="2" />
+  <arg name="depth_occlusion_threshold_m" default="0.20" />
+  <arg name="depth_huber_delta_m" default="0.10" />
+  <arg name="lidar_plane_loss_weight" default="0.0" />
+  <arg name="lidar_plane_huber_delta_m" default="0.02" />
+  <arg name="lidar_plane_covariance_loss_weight" default="0.0" />
+  <arg name="lidar_plane_covariance_huber_delta_m" default="0.005" />
+  <arg name="mask_erosion_radius" default="3" />
+  <arg name="non_model_opacity" default="0.5" />
+  <arg name="opacity_prune_interval" default="100" />
+  <arg name="opacity_prune_threshold" default="0.01" />
+  <arg name="max_prune_ratio" default="0.02" />
+  <arg name="max_gaussians" default="0" />
+  <arg name="max_gaussian_headroom" default="100000" />
+  <arg name="max_gaussians_minimum_per_historical_segment" default="4000" />
+  <arg name="capacity_balance_by_initial_segment_count" default="true" />
+  <arg name="max_optimization_iterations" default="0" />
+  <arg name="optimization_iterations_per_segment" default="200" />
+  <arg name="convergence_early_stop_enabled" default="false" />
+  <arg name="convergence_min_iterations" default="60" />
+  <arg name="convergence_patience_windows" default="2" />
+  <arg name="convergence_rgb_threshold" default="0.001" />
+  <arg name="convergence_ssim_threshold" default="0.0025" />
+  <arg name="convergence_depth_threshold" default="0.0001" />
+  <arg name="history_camera_period" default="1" />
+  <arg name="holdout_rejected_keyframes" default="true" />
+  <arg name="test_frame_stride" default="8" />
+  <arg name="test_frame_offset" default="7" />
+  <arg name="export_training_renders" default="false" />
+  <arg name="export_inmemory_test" default="true" />
+  <arg name="export_video" default="false" />
+  <arg name="direct_frame_coloring" default="false" />
+  <arg name="sparse_optimizer" default="true" />
+  <arg name="microbatch_backward" default="false" />
+  <!-- V110 visibility-driven multi-view BA. -->
+  <arg name="visibility_ba_enabled" default="false" />
+  <arg name="visibility_ba_recent_cameras_per_iter" default="2" />
+  <arg name="visibility_ba_history_cameras_per_iter" default="4" />
+  <arg name="visibility_ba_history_radius_m" default="6.0" />
+  <arg name="visibility_ba_min_gradient_l1" default="0.0" />
+  <arg name="defer_optimization_until_input_idle_seconds" default="0.0" />
+  <arg name="shutdown_after_input_idle_seconds" default="0.0" />
+  <arg name="loop_closure_enabled" default="true" />
+  <arg name="loop_candidate_radius" default="1.5" />
+  <arg name="loop_minimum_segment_separation" default="60" />
+  <arg name="loop_maximum_candidates" default="8" />
+  <arg name="loop_minimum_closure_interval" default="10" />
+  <arg name="loop_neighbor_segment_radius" default="3" />
+  <arg name="loop_maximum_correction_translation" default="0.5" />
+  <arg name="loop_maximum_correction_rotation_deg" default="3.0" />
+  <arg name="loop_photometric_guard_enabled" default="true" />
+  <arg name="loop_probe_camera_count" default="6" />
+  <arg name="loop_maximum_probe_psnr_drop" default="0.25" />
+  <arg name="loop_maximum_probe_ssim_drop" default="0.01" />
+  <arg name="loop_maximum_camera_distance" default="30.0" />
+  <arg name="loop_gicp_voxel_size" default="0.15" />
+  <arg name="loop_gicp_maximum_correspondence_distance" default="1.0" />
+  <arg name="loop_gicp_maximum_accepted_rmse" default="0.20" />
+  <arg name="loop_gicp_maximum_accepted_mahalanobis_error" default="5.0" />
+  <arg name="loop_gicp_minimum_inlier_ratio" default="0.20" />
+  <arg name="loop_gicp_maximum_source_points" default="30000" />
+  <arg name="loop_gicp_maximum_target_points" default="100000" />
+  <arg name="random_seed" default="42" />
+  <arg name="ffm_enabled" default="true" />
+  <arg name="ffm_geometry_enabled" default="true" />
+  <arg name="ffm_scale_enabled" default="true" />
+  <arg name="ffm_scale_normalize_by_max" default="false" />
+  <arg name="ffm_rotation_enabled" default="true" />
+  <arg name="ffm_opacity_override" default="-1.0" />
+  <arg name="ffm_request_only" default="false" />
+  <arg name="ffm_worker_enabled" default="true" />
+  <arg name="ffm_reuse_existing" default="false" />
+  <arg name="ffm_timeout_seconds" default="180" />
+  <arg name="ffm_border_pixels" default="8" />
+  <arg name="ffm_minimum_opacity" default="0.05" />
+  <arg name="ffm_request_directory" default="$(arg output_path)/ffm" />
+  <arg name="ffm_python" default="/home/ljk/micromamba/envs/g3splat/bin/python" />
+  <arg name="ffm_repo" default="/home/ljk/ljk/third_party/g3splat" />
+  <arg name="ffm_checkpoint"
+       default="/home/ljk/ljk/third_party/g3splat/pretrained_weights/g3splat_mast3r_3dgs_align_orient_re10k.ckpt" />
+  <arg name="ffm_amp" default="true" />
+
+  <rosparam command="load" file="$(arg config_file)" />
+  <rosparam command="load" file="$(find gslivm)/config/basic_common.yaml" />
+
+  <param name="common/point_filter_num" type="int" value="$(arg point_filter_num)" />
+  <param name="odometry_options/motion_compensation" type="string" value="$(arg motion_compensation)" />
+  <param name="odometry_options/initialization" type="string" value="$(arg state_initialization)" />
+
+  <param name="debug_output" type="bool" value="false" />
+  <param name="output_path" type="string" value="$(arg output_path)" />
+  <param name="bag_path" type="string" value="$(arg bag_path)" />
+  <param name="external_pose/enabled" type="bool" value="$(arg external_pose_enabled)" />
+  <param name="external_pose/consistent_deskew" type="bool" value="$(arg external_pose_consistent_deskew)" />
+  <param name="frontend/registered/enabled" type="bool" value="$(arg registered_frontend_enabled)" />
+  <param name="frontend/registered/image_topic" type="string" value="$(arg registered_image_topic)" />
+  <param name="frontend/registered/cloud_topic" type="string" value="$(arg registered_cloud_topic)" />
+  <param name="frontend/registered/odometry_topic" type="string" value="$(arg registered_odometry_topic)" />
+  <param name="frontend/registered/world_frame" type="string" value="$(arg registered_world_frame)" />
+  <param name="frontend/registered/image_time_offset_seconds" type="double" value="$(arg registered_image_time_offset_seconds)" />
+  <param name="frontend/registered/max_sync_gap_seconds" type="double" value="$(arg registered_max_sync_gap_seconds)" />
+  <param name="frontend/registered/sync_queue_size" type="int" value="$(arg registered_sync_queue_size)" />
+  <param name="frontend/registered/min_cloud_points" type="int" value="$(arg registered_min_cloud_points)" />
+  <param name="common/image_time_offset_seconds" type="double"
+         value="$(arg image_time_offset_seconds)" />
+  <param name="external_pose/trajectory_file" type="string"
+         value="$(arg external_pose_file)" />
+  <param name="external_pose/covariance_file" type="string"
+         value="$(arg external_pose_covariance_file)" />
+  <param name="external_pose/time_offset_seconds" type="double"
+         value="$(arg external_pose_time_offset_seconds)" />
+  <param name="external_pose/max_boundary_gap_seconds" type="double"
+         value="$(arg external_pose_max_boundary_gap_seconds)" />
+  <param name="external_pose/max_interpolation_gap_seconds" type="double"
+         value="$(arg external_pose_max_interpolation_gap_seconds)" />
+  <param name="external_pose/fallback_translation_stddev" type="double"
+         value="$(arg external_pose_fallback_translation_stddev)" />
+  <param name="external_pose/fallback_rotation_stddev_deg" type="double"
+         value="$(arg external_pose_fallback_rotation_stddev_deg)" />
+  <param name="rmgs/enabled" type="bool" value="true" />
+  <param name="gs/sh_degree" type="int" value="$(arg sh_degree)" />
+  <param name="gs/empty_iterations" type="int" value="$(arg empty_iterations)" />
+  <param name="gs/position_lr_init" type="double" value="$(arg position_lr)" />
+  <param name="gs/position_lr_final" type="double" value="$(arg position_lr)" />
+  <param name="gs/feature_lr" type="double" value="$(arg feature_lr)" />
+  <param name="gs/opacity_lr" type="double" value="$(arg opacity_lr)" />
+  <param name="gs/scaling_lr" type="double" value="$(arg scaling_lr)" />
+  <param name="gs/rotation_lr" type="double" value="$(arg rotation_lr)" />
+  <param name="gp3d/image_sliding_window" type="int" value="20" />
+  <param name="gp3d/curr_cam_per_iter" type="int" value="$(arg curr_cam_per_iter)" />
+  <param name="gp3d/history_cam_per_iter" type="int" value="$(arg history_cam_per_iter)" />
+  <param name="rmgs/recent_segment_count" type="int" value="$(arg recent_segment_count)" />
+  <param name="rmgs/visibility_ba_enabled" type="bool" value="$(arg visibility_ba_enabled)" />
+  <param name="rmgs/visibility_ba_recent_cameras_per_iter" type="int"
+         value="$(arg visibility_ba_recent_cameras_per_iter)" />
+  <param name="rmgs/visibility_ba_history_cameras_per_iter" type="int"
+         value="$(arg visibility_ba_history_cameras_per_iter)" />
+  <param name="rmgs/visibility_ba_history_radius_m" type="double"
+         value="$(arg visibility_ba_history_radius_m)" />
+  <param name="rmgs/visibility_ba_min_gradient_l1" type="double"
+         value="$(arg visibility_ba_min_gradient_l1)" />
+  <param name="rmgs/historical_refinement_enabled" type="bool"
+         value="$(arg historical_refinement_enabled)" />
+  <param name="rmgs/historical_refinement_every_segments" type="int"
+         value="$(arg historical_refinement_every_segments)" />
+  <param name="rmgs/historical_refinement_iterations" type="int"
+         value="$(arg historical_refinement_iterations)" />
+  <param name="rmgs/historical_refinement_learning_rate_scale" type="double"
+         value="$(arg historical_refinement_learning_rate_scale)" />
+  <param name="rmgs/support_opacity_threshold" type="double"
+         value="$(arg support_opacity_threshold)" />
+  <param name="rmgs/depth_loss_weight" type="double" value="$(arg depth_loss_weight)" />
+  <param name="rmgs/depth_min_alpha" type="double" value="$(arg depth_min_alpha)" />
+  <param name="rmgs/depth_occlusion_radius_px" type="int" value="$(arg depth_occlusion_radius_px)" />
+  <param name="rmgs/depth_occlusion_threshold_m" type="double" value="$(arg depth_occlusion_threshold_m)" />
+  <param name="rmgs/depth_huber_delta_m" type="double" value="$(arg depth_huber_delta_m)" />
+  <param name="rmgs/lidar_plane_loss_weight" type="double" value="$(arg lidar_plane_loss_weight)" />
+  <param name="rmgs/lidar_plane_huber_delta_m" type="double" value="$(arg lidar_plane_huber_delta_m)" />
+  <param name="rmgs/lidar_plane_covariance_loss_weight" type="double" value="$(arg lidar_plane_covariance_loss_weight)" />
+  <param name="rmgs/lidar_plane_covariance_huber_delta_m" type="double" value="$(arg lidar_plane_covariance_huber_delta_m)" />
+  <param name="rmgs/mask_erosion_radius" type="int" value="$(arg mask_erosion_radius)" />
+  <param name="rmgs/non_model_opacity" type="double"
+         value="$(arg non_model_opacity)" />
+  <param name="rmgs/opacity_prune_interval" type="int" value="$(arg opacity_prune_interval)" />
+  <param name="rmgs/opacity_prune_threshold" type="double"
+         value="$(arg opacity_prune_threshold)" />
+  <param name="rmgs/max_prune_ratio" type="double" value="$(arg max_prune_ratio)" />
+  <param name="rmgs/max_gaussians" type="int" value="$(arg max_gaussians)" />
+  <param name="rmgs/max_gaussian_headroom" type="int"
+         value="$(arg max_gaussian_headroom)" />
+  <param name="rmgs/max_gaussians_minimum_per_historical_segment" type="int"
+         value="$(arg max_gaussians_minimum_per_historical_segment)" />
+  <param name="rmgs/capacity_balance_by_initial_segment_count" type="bool"
+         value="$(arg capacity_balance_by_initial_segment_count)" />
+  <param name="rmgs/max_optimization_iterations" type="int"
+         value="$(arg max_optimization_iterations)" />
+  <param name="rmgs/optimization_iterations_per_segment" type="int"
+         value="$(arg optimization_iterations_per_segment)" />
+  <param name="rmgs/convergence_early_stop_enabled" type="bool"
+         value="$(arg convergence_early_stop_enabled)" />
+  <param name="rmgs/convergence_min_iterations" type="int"
+         value="$(arg convergence_min_iterations)" />
+  <param name="rmgs/convergence_patience_windows" type="int"
+         value="$(arg convergence_patience_windows)" />
+  <param name="rmgs/convergence_rgb_threshold" type="double"
+         value="$(arg convergence_rgb_threshold)" />
+  <param name="rmgs/convergence_ssim_threshold" type="double"
+         value="$(arg convergence_ssim_threshold)" />
+  <param name="rmgs/convergence_depth_threshold" type="double"
+         value="$(arg convergence_depth_threshold)" />
+  <param name="rmgs/history_camera_period" type="int"
+         value="$(arg history_camera_period)" />
+  <param name="rmgs/holdout_rejected_keyframes" type="bool"
+         value="$(arg holdout_rejected_keyframes)" />
+  <param name="rmgs/test_frame_stride" type="int"
+         value="$(arg test_frame_stride)" />
+  <param name="rmgs/test_frame_offset" type="int"
+         value="$(arg test_frame_offset)" />
+  <param name="rmgs/export_training_renders" type="bool" value="$(arg export_training_renders)" />
+  <param name="rmgs/export_inmemory_test" type="bool" value="$(arg export_inmemory_test)" />
+  <param name="rmgs/export_video" type="bool" value="$(arg export_video)" />
+  <param name="rmgs/direct_frame_coloring" type="bool"
+         value="$(arg direct_frame_coloring)" />
+  <param name="rmgs/sparse_optimizer" type="bool" value="$(arg sparse_optimizer)" />
+  <param name="rmgs/microbatch_backward" type="bool" value="$(arg microbatch_backward)" />
+  <param name="rmgs/defer_optimization_until_input_idle_seconds" type="double"
+         value="$(arg defer_optimization_until_input_idle_seconds)" />
+  <param name="rmgs/shutdown_after_input_idle_seconds" type="double"
+         value="$(arg shutdown_after_input_idle_seconds)" />
+  <param name="rmgs/loop_closure_enabled" type="bool"
+         value="$(arg loop_closure_enabled)" />
+  <param name="rmgs/loop_candidate_radius" type="double"
+         value="$(arg loop_candidate_radius)" />
+  <param name="rmgs/loop_minimum_segment_separation" type="int"
+         value="$(arg loop_minimum_segment_separation)" />
+  <param name="rmgs/loop_maximum_candidates" type="int"
+         value="$(arg loop_maximum_candidates)" />
+  <param name="rmgs/loop_minimum_closure_interval" type="int"
+         value="$(arg loop_minimum_closure_interval)" />
+  <param name="rmgs/loop_neighbor_segment_radius" type="int"
+         value="$(arg loop_neighbor_segment_radius)" />
+  <param name="rmgs/loop_maximum_correction_translation" type="double"
+         value="$(arg loop_maximum_correction_translation)" />
+  <param name="rmgs/loop_maximum_correction_rotation_deg" type="double"
+         value="$(arg loop_maximum_correction_rotation_deg)" />
+  <param name="rmgs/loop_photometric_guard_enabled" type="bool"
+         value="$(arg loop_photometric_guard_enabled)" />
+  <param name="rmgs/loop_probe_camera_count" type="int"
+         value="$(arg loop_probe_camera_count)" />
+  <param name="rmgs/loop_maximum_probe_psnr_drop" type="double"
+         value="$(arg loop_maximum_probe_psnr_drop)" />
+  <param name="rmgs/loop_maximum_probe_ssim_drop" type="double"
+         value="$(arg loop_maximum_probe_ssim_drop)" />
+  <param name="rmgs/loop_maximum_camera_distance" type="double"
+         value="$(arg loop_maximum_camera_distance)" />
+  <param name="rmgs/loop_gicp_voxel_size" type="double"
+         value="$(arg loop_gicp_voxel_size)" />
+  <param name="rmgs/loop_gicp_maximum_correspondence_distance" type="double"
+         value="$(arg loop_gicp_maximum_correspondence_distance)" />
+  <param name="rmgs/loop_gicp_maximum_accepted_rmse" type="double"
+         value="$(arg loop_gicp_maximum_accepted_rmse)" />
+  <param name="rmgs/loop_gicp_maximum_accepted_mahalanobis_error" type="double"
+         value="$(arg loop_gicp_maximum_accepted_mahalanobis_error)" />
+  <param name="rmgs/loop_gicp_minimum_inlier_ratio" type="double"
+         value="$(arg loop_gicp_minimum_inlier_ratio)" />
+  <param name="rmgs/loop_gicp_maximum_source_points" type="int"
+         value="$(arg loop_gicp_maximum_source_points)" />
+  <param name="rmgs/loop_gicp_maximum_target_points" type="int"
+         value="$(arg loop_gicp_maximum_target_points)" />
+  <param name="rmgs/random_seed" type="int" value="$(arg random_seed)" />
+  <param name="rmgs/ffm_enabled" type="bool" value="$(arg ffm_enabled)" />
+  <param name="rmgs/ffm_geometry_enabled" type="bool"
+         value="$(arg ffm_geometry_enabled)" />
+  <param name="rmgs/ffm_scale_enabled" type="bool"
+         value="$(arg ffm_scale_enabled)" />
+  <param name="rmgs/ffm_scale_normalize_by_max" type="bool"
+         value="$(arg ffm_scale_normalize_by_max)" />
+  <param name="rmgs/ffm_rotation_enabled" type="bool"
+         value="$(arg ffm_rotation_enabled)" />
+  <param name="rmgs/ffm_opacity_override" type="double"
+         value="$(arg ffm_opacity_override)" />
+  <param name="rmgs/ffm_request_only" type="bool" value="$(arg ffm_request_only)" />
+  <param name="rmgs/ffm_reuse_existing" type="bool"
+         value="$(arg ffm_reuse_existing)" />
+  <param name="rmgs/ffm_timeout_seconds" type="int" value="$(arg ffm_timeout_seconds)" />
+  <param name="rmgs/ffm_border_pixels" type="int" value="$(arg ffm_border_pixels)" />
+  <param name="rmgs/ffm_minimum_opacity" type="double"
+         value="$(arg ffm_minimum_opacity)" />
+  <param name="rmgs/ffm_request_directory" type="string"
+         value="$(arg ffm_request_directory)" />
+  <param name="rmgs/duplicate_distance" type="double"
+         value="$(arg duplicate_distance)" />
+  <param name="rmgs/persistent_duplicate_index" type="bool"
+         value="$(arg persistent_duplicate_index)" />
+  <param name="rmgs/canonical_surface_enabled" type="bool" value="$(arg canonical_surface_enabled)" />
+  <param name="rmgs/canonical_surface_cell_size_m" type="double" value="$(arg canonical_surface_cell_size_m)" />
+  <param name="rmgs/canonical_surface_max_distance_m" type="double" value="$(arg canonical_surface_max_distance_m)" />
+  <param name="rmgs/canonical_surface_max_normal_distance_m" type="double" value="$(arg canonical_surface_max_normal_distance_m)" />
+  <param name="rmgs/canonical_surface_min_normal_cosine" type="double" value="$(arg canonical_surface_min_normal_cosine)" />
+  <param name="rmgs/canonical_surface_min_segment_gap" type="int" value="$(arg canonical_surface_min_segment_gap)" />
+  <param name="rmgs/canonical_surface_appearance_fusion_weight" type="double" value="$(arg canonical_surface_appearance_fusion_weight)" />
+  <param name="rmgs/voxel_size" type="double" value="$(arg voxel_size)" />
+  <param name="rmgs/voxel_min_points" type="int" value="$(arg voxel_min_points)" />
+  <param name="rmgs/multiscale_pca_enabled" type="bool" value="$(arg multiscale_pca_enabled)" />
+  <param name="rmgs/fine_voxel_size" type="double" value="$(arg fine_voxel_size)" />
+  <param name="rmgs/fine_voxel_min_points" type="int" value="$(arg fine_voxel_min_points)" />
+  <param name="rmgs/max_directional_covariance_trace" type="double"
+         value="$(arg max_directional_covariance_trace)" />
+  <param name="rmgs/pca_beta_min" type="double" value="$(arg pca_beta_min)" />
+  <param name="rmgs/pca_beta_max" type="double" value="$(arg pca_beta_max)" />
+  <param name="rmgs/pca_beta_ratio_only" type="bool"
+         value="$(arg pca_beta_ratio_only)" />
+
+  <group if="$(arg ffm_enabled)">
+    <group if="$(arg ffm_worker_enabled)">
+      <node if="$(arg ffm_amp)" pkg="gslivm" type="g3splat_worker"
+            name="g3splat_worker" output="screen"
+            args="--repo $(arg ffm_repo) --checkpoint $(arg ffm_checkpoint) --request-dir $(arg ffm_request_directory) --device cuda --amp">
+        <env name="RMGS_G3SPLAT_PYTHON" value="$(arg ffm_python)" />
+      </node>
+      <node unless="$(arg ffm_amp)" pkg="gslivm" type="g3splat_worker"
+            name="g3splat_worker" output="screen"
+            args="--repo $(arg ffm_repo) --checkpoint $(arg ffm_checkpoint) --request-dir $(arg ffm_request_directory) --device cuda">
+        <env name="RMGS_G3SPLAT_PYTHON" value="$(arg ffm_python)" />
+      </node>
+    </group>
+  </group>
+  <node pkg="gslivm" type="livo_node" name="livo_node" output="screen" required="true" />
+  <node if="$(arg play_bag)" pkg="rosbag" type="play" name="player" output="screen"
+        args="-q -d $(arg play_delay) -r $(arg play_rate) -s $(arg play_start) -u $(arg play_duration) $(arg bag_path)" />
+</launch>

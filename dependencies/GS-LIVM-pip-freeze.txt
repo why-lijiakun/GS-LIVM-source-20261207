@@ -1,0 +1,160 @@
+actionlib==1.13.2
+angles==1.9.13
+bcrypt @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_bcrypt_1749234495/work
+bondpy==1.8.6
+camera-calibration==1.16.0
+camera-calibration-parsers==1.12.0
+catkin==0.8.10
+catkin_pkg @ file:///home/conda/feedstock_root/build_artifacts/catkin_pkg_1734127209424/work
+catkin_tools @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_catkin_tools_1743747521/work
+certifi @ file:///home/conda/feedstock_root/build_artifacts/certifi_1754231422783/work/certifi
+cffi @ file:///home/conda/feedstock_root/build_artifacts/cffi_1725571112467/work
+contourpy @ file:///home/conda/feedstock_root/build_artifacts/contourpy_1727293517607/work
+controller-manager==0.19.5
+controller-manager-msgs==0.19.5
+cryptography @ file:///home/conda/feedstock_root/build_artifacts/cryptography-split_1672672393437/work
+cv-bridge==1.16.1
+cycler @ file:///home/conda/feedstock_root/build_artifacts/cycler_1733332471406/work
+defusedxml @ file:///home/conda/feedstock_root/build_artifacts/defusedxml_1615232257335/work
+diagnostic-analysis==1.11.0
+diagnostic-common-diagnostics==1.11.0
+diagnostic-updater==1.11.0
+distro @ file:///home/conda/feedstock_root/build_artifacts/distro_1734729835256/work
+docutils @ file:///home/conda/feedstock_root/build_artifacts/docutils_1753875044724/work
+dynamic-reconfigure==1.7.3
+empy==3.3.4
+filelock @ file:///croot/filelock_1744281381737/work
+fonttools @ file:///home/conda/feedstock_root/build_artifacts/fonttools_1755223865520/work
+gazebo-plugins==2.9.2
+gazebo-ros==2.9.2
+gencpp==0.6.5
+geneus==3.0.0
+genlisp==0.4.18
+genmsg==0.5.16
+gennodejs==2.0.2
+genpy==0.6.15
+gmpy2 @ file:///croot/gmpy2_1738085463648/work
+image-geometry==1.16.1
+importlib_resources @ file:///home/conda/feedstock_root/build_artifacts/importlib_resources_1736252299705/work
+interactive-markers==1.12.0
+invoke @ file:///home/conda/feedstock_root/build_artifacts/invoke_1734604826325/work
+Jinja2 @ file:///croot/jinja2_1741710844255/work
+joint-state-publisher==1.15.0
+joint-state-publisher-gui==1.15.0
+kiwisolver @ file:///home/conda/feedstock_root/build_artifacts/kiwisolver_1725459266648/work
+laser-geometry==1.6.7
+loguru @ file:///home/conda/feedstock_root/build_artifacts/loguru_1746634721458/work
+lz4 @ file:///home/conda/feedstock_root/build_artifacts/lz4_1725089417274/work
+MarkupSafe @ file:///croot/markupsafe_1738584038848/work
+matplotlib==3.9.4
+message-filters==1.15.14
+mpmath @ file:///croot/mpmath_1690848262763/work
+munkres==1.1.4
+netifaces @ file:///home/conda/feedstock_root/build_artifacts/netifaces_1735935109011/work
+networkx @ file:///croot/networkx_1717597493534/work
+nose @ file:///home/conda/feedstock_root/build_artifacts/nose_1602434998960/work
+numpy @ file:///home/conda/feedstock_root/build_artifacts/numpy_1707225342954/work/dist/numpy-1.26.4-cp39-cp39-linux_x86_64.whl#sha256=c799942b5898f6e6c60264d1663a6469a475290e758c654aeeb78e2596463abd
+opencv-python==4.5.5
+osrf-pycommon @ file:///home/conda/feedstock_root/build_artifacts/osrf_pycommon_1626758968833/work
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1777103621/work
+paramiko @ file:///home/conda/feedstock_root/build_artifacts/paramiko_1755102058754/work
+Pillow @ file:///home/conda/feedstock_root/build_artifacts/pillow_1666920578599/work
+psutil @ file:///home/conda/feedstock_root/build_artifacts/psutil_1740663125313/work
+pybind11 @ file:///D:/bld/bld/rattler-build_pybind11_1775004608/work
+pybind11-global @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pybind11-global_1775004520/work
+pycairo==1.25.0
+pycparser @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pycparser_1733195786/work
+pycryptodome @ file:///home/conda/feedstock_root/build_artifacts/pycryptodome_1747561194582/work
+pycryptodomex @ file:///home/conda/feedstock_root/build_artifacts/pycryptodomex_1747561335480/work
+pydot @ file:///home/conda/feedstock_root/build_artifacts/pydot_1750503548370/work
+PyNaCl @ file:///home/conda/feedstock_root/build_artifacts/pynacl_1695544861128/work
+PyOpenGL @ file:///home/conda/feedstock_root/build_artifacts/pyopengl_1755781638368/work
+pyparsing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyparsing_1753873557/work
+PyQt5==5.12.3
+PyQt5_sip==4.19.18
+PyQtChart==5.12
+PyQtWebEngine==5.12.1
+python-dateutil @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-dateutil_1751104122/work
+python-gnupg @ file:///home/conda/feedstock_root/build_artifacts/python-gnupg_1661383512006/work
+python-qt-binding==0.4.4
+PyYAML @ file:///home/conda/feedstock_root/build_artifacts/pyyaml_1737454647378/work
+qt-dotgraph==0.4.2
+qt-gui==0.4.2
+qt-gui-cpp==0.4.2
+qt-gui-py-common==0.4.2
+resource-retriever==1.12.7
+rosbag==1.15.14
+rosboost-cfg==1.15.8
+rosclean==1.15.8
+roscreate==1.15.8
+rosdep @ file:///home/conda/feedstock_root/build_artifacts/rosdep_1751054551718/work
+rosdistro @ file:///home/conda/feedstock_root/build_artifacts/rosdistro_1747826526297/work
+rosgraph==1.15.14
+roslaunch==1.15.14
+roslib==1.15.8
+roslint==0.12.0
+roslz4==1.15.14
+rosmake==1.15.8
+rosmaster==1.15.14
+rosmsg==1.15.14
+rosnode==1.15.14
+rosparam==1.15.14
+rospkg @ file:///home/conda/feedstock_root/build_artifacts/rospkg_1737835673703/work
+rospy==1.15.14
+rosservice==1.15.14
+rostest==1.15.14
+rostopic==1.15.14
+rosunit==1.15.8
+roswtf==1.15.14
+rqt-action==0.4.9
+rqt-bag==0.5.1
+rqt-bag-plugins==0.5.1
+rqt-console==0.4.11
+rqt-dep==0.4.12
+rqt-graph==0.4.14
+rqt-gui==0.5.3
+rqt-gui-py==0.5.3
+rqt-image-view==0.4.16
+rqt-launch==0.4.9
+rqt-logger-level==0.4.11
+rqt-moveit==0.5.10
+rqt-msg==0.4.10
+rqt-nav-view==0.5.7
+rqt-plot==0.4.13
+rqt-pose-view==0.5.11
+rqt-publisher==0.4.10
+rqt-py-common==0.5.2
+rqt-py-console==0.4.10
+rqt-reconfigure==0.5.4
+rqt-robot-dashboard==0.5.8
+rqt-robot-monitor==0.5.13
+rqt-robot-steering==0.5.12
+rqt-runtime-monitor==0.5.9
+rqt-rviz==0.7.0
+rqt-service-caller==0.4.10
+rqt-shell==0.4.11
+rqt-srv==0.4.9
+rqt-tf-tree==0.6.2
+rqt-top==0.4.10
+rqt-topic==0.4.13
+rqt-web==0.4.10
+rviz==1.14.14
+sensor-msgs==1.13.1
+six @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_six_1753199211/work
+smach==2.5.0
+smach-ros==2.5.0
+smclib==1.8.6
+sympy @ file:///croot/sympy_1756713465822/work
+tf==1.13.2
+tf-conversions==1.13.2
+tf2-geometry-msgs==0.7.5
+tf2-kdl==0.7.5
+tf2-py==0.7.5
+tf2-ros==0.7.5
+topic-tools==1.15.14
+torch @ file:///workspace/croot/pytorch_1692381528408/work
+typing_extensions @ file:///croot/typing_extensions_1756280817316/work
+unicodedata2 @ file:///home/conda/feedstock_root/build_artifacts/unicodedata2_1736692503055/work
+vtk==9.1.0
+xacro==1.14.13
+zipp @ file:///home/conda/feedstock_root/build_artifacts/zipp_1749421620841/work

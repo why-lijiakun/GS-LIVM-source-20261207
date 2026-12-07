@@ -1,0 +1,16 @@
+<launch>
+  <arg name="bag_path" default="/home/ljk/hku_campus_seq_00.bag" />
+  <arg name="output_path" default="/mnt/f/ljk_standalone_results/baseline_smoke" />
+  <arg name="play_duration" default="20" />
+
+  <rosparam command="load" file="$(find gslivm)/config/r3live_compressed.yaml" />
+  <rosparam command="load" file="$(find gslivm)/config/basic_common.yaml" />
+
+  <param name="debug_output" type="bool" value="false" />
+  <param name="output_path" type="string" value="$(arg output_path)" />
+  <param name="bag_path" type="string" value="$(arg bag_path)" />
+
+  <node pkg="gslivm" type="livo_node" name="livo_node" output="screen" />
+  <node pkg="rosbag" type="play" name="player" output="screen"
+        args="-q -d 3 -u $(arg play_duration) $(arg bag_path)" />
+</launch>

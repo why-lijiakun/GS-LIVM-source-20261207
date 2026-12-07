@@ -1,0 +1,44 @@
+common:
+    lidar_topic: "/livox/lidar"
+    imu_topic: "/livox/imu"
+    image_topic: "/left_camera/image"
+    image_type: RGB8
+    gravity_acc: [0.0, 0.0, 1.0]
+
+lidar_parameter:
+    lidar_type: 1
+    N_SCANS: 6
+    SCAN_RATE: 10
+    time_unit: 3
+
+imu_parameter:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    time_diff_enable: false
+
+camera_parameter:
+    # Retail_Street.bag stores the already half-resolution image stream.
+    image_width: 640
+    image_height: 512
+    image_resize_ratio: 1.0
+    camera_intrinsic: [646.78472, 0.0, 313.456795,
+                       0.0, 646.65775, 261.399612,
+                       0.0, 0.0, 1.0]
+    camera_dist_coeffs: [-0.076160, 0.123001, -0.00113, 0.000251, 0.0]
+
+extrinsic_parameter:
+    extrinsic_enable: false
+    # FAST-LIVO2 config/avia.yaml: p_imu = p_lidar + t_imu_lidar.
+    extrinsic_t_imu_lidar: [0.04165, 0.02326, -0.0284]
+    extrinsic_R_imu_lidar: [1.0, 0.0, 0.0,
+                            0.0, 1.0, 0.0,
+                            0.0, 0.0, 1.0]
+    # Dataset calibration: p_camera = Rcl * p_lidar + Pcl.
+    # Therefore R_imu_camera = Rcl^T and
+    # t_imu_camera = t_imu_lidar - Rcl^T * Pcl.
+    extrinsic_t_imu_camera: [0.06736994, 0.04124177, 0.07642167]
+    extrinsic_R_imu_camera: [0.00610193, -0.00615449, 0.999962,
+                             -0.999863, 0.0153796, 0.00619598,
+                             -0.0154172, -0.999863, -0.0060598]

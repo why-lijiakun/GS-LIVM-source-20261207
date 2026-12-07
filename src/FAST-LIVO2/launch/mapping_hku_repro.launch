@@ -1,0 +1,29 @@
+<launch>
+  <arg name="bag_path" default="/home/ljk/hku_campus_seq_00.bag" />
+  <arg name="play_delay" default="5" />
+  <arg name="play_duration" default="20" />
+  <arg name="play_rate" default="0.5" />
+  <arg name="drain_seconds" default="30" />
+  <arg name="mapping_required" default="false" />
+  <arg name="sequence_name" default="hku_fastlivo_repro" />
+  <arg name="sensor_config" default="$(find fast_livo)/config/avia.yaml" />
+  <arg name="camera_config" default="$(find fast_livo)/config/camera_pinhole.yaml" />
+
+  <rosparam command="load" file="$(arg sensor_config)" />
+
+  <param name="common/img_topic" type="string" value="/left_camera/image" />
+  <param name="evo/pose_output_en" type="bool" value="true" />
+  <param name="evo/seq_name" type="string" value="$(arg sequence_name)" />
+
+  <node pkg="fast_livo" type="fastlivo_mapping" name="laserMapping" output="screen"
+        required="$(arg mapping_required)">
+    <rosparam command="load" file="$(arg camera_config)" />
+  </node>
+
+  <node pkg="image_transport" type="republish" name="hku_image_republish"
+        args="compressed in:=/camera/image_color raw out:=/left_camera/image"
+        output="screen" />
+
+  <node pkg="fast_livo" type="play_bag_with_drain.sh" name="player" output="screen" required="true"
+        args="$(arg drain_seconds) -q -d $(arg play_delay) -r $(arg play_rate) -u $(arg play_duration) $(arg bag_path)" />
+</launch>

@@ -1,0 +1,42 @@
+common:
+    lidar_topic:  "/livox/lidar"
+    imu_topic:  "/livox/imu"
+    image_topic:  "/left_camera/image"
+    image_type:  RGB8    # 1 RGB8   2 COMPRESSED
+    gravity_acc: [ 0.0, 0.0, 9.7833 ]
+    
+lidar_parameter:
+    lidar_type: 1                # 1 for Livox serials LiDAR, 2 for Velodyne LiDAR, 3 for ouster LiDAR,  4 for Robosense LiDAR, 5 for HESAI-Pandar LiDAR
+    N_SCANS: 6
+    SCAN_RATE: 10                # only need to be set for velodyne, unit: Hz,
+    time_unit: 3            # the unit of time/t field in the PointCloud2 rostopic: 0-second, 1-milisecond, 2-microsecond, 3-nanosecond.
+
+imu_parameter:
+    acc_cov: 0.001
+    gyr_cov: 0.001
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    time_diff_enable: false
+    
+camera_parameter:
+    image_width: 1280
+    image_height: 1024
+    image_resize_ratio: 0.5
+    camera_intrinsic: [ 1176.2874292149932, 0.0, 592.1187382755453,
+                        0.0, 1176.21585445307, 509.0864309628322,
+                        0.0, 0.0, 1.0 ]
+    camera_dist_coeffs: [ -0.13218037625958456, 0.15360732717073536,
+                          0.00036918417348059815, -0.00031715324469463964 ]
+
+extrinsic_parameter:
+    extrinsic_enable:  false      # true: enable the online estimation of IMU-LiDAR extrinsic,
+    extrinsic_t_imu_lidar: [ 0.0, 0.0, 0.0 ]
+    extrinsic_R_imu_lidar: [ 1, 0, 0, 
+                             0, 1, 0, 
+                             0, 0, 1 ]
+    # calibration.yaml gives p_camera = Rcl * p_lidar + Pcl. With T_imu_lidar
+    # equal to identity, this file stores the inverse T_imu_camera.
+    extrinsic_t_imu_camera: [ 0.00606023, 0.00146947, 0.05059307 ]
+    extrinsic_R_imu_camera: [ -0.00200, -0.00366, 0.99999,
+                              -0.99975, 0.02212, -0.00192,
+                              -0.02211, -0.99975, -0.00371 ]

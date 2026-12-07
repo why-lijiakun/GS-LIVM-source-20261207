@@ -1,0 +1,45 @@
+# Build and runtime products
+build/
+devel/
+logs/
+log/
+*.bag
+*.db3
+*.ply
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Runtime caches and generated datasets
+runtime_cache/
+runtime_inputs/
+pretrained_weights/
+train_debug/
+formal_ply_eval/
+
+# Python/editor noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+*~
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*
+
+# Authentication and exported environments
+*.p12
+*.pfx
+*.zip
+*installed.tar.gz
+.conda/
+.venv/
